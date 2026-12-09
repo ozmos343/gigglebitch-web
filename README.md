@@ -17,11 +17,19 @@ the engine behind it lives in `gigglebitch-core`
 (https://github.com/ozmos343/gigglebitch-core) and the api in
 `gigglebitch` — this repo is the web frontend only.
 
+## config
+
+- api base: `?api=<url>` in the page url wins, else
+  `window.GIGGLE_API_URL` if set before the page loads, else the live
+  api at `https://api.casuconsulto.click`.
+- `VERCEL_SCOPE` — the vercel scope in the deploy line below
+  (default `ozmos`).
+
 ## deploy
 
 static site, no build step. from this directory:
 
-    vercel deploy --prod --yes --scope ozmos
+    vercel deploy --prod --yes --scope ${VERCEL_SCOPE:-ozmos}
 
 a fresh clone needs `vercel link` first (the `.vercel/` linkage is
 per-machine state and is not committed). then point the subdomain at the
